@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Primary: Deep Teal (ISO brand) */
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d5f2ee;
+  --color-brand-200: #aee5de;
+  --color-brand-300: #7bd1c9;
+  --color-brand-400: #46b7ae;
+  --color-brand-500: #279a93;
+  --color-brand-600: #1b7c78;
+  --color-brand-700: #196360;
+  --color-brand-800: #174f4e;
+  --color-brand-900: #0f3a3a;
+  --color-brand-950: #072525;
+
+  /* Accent: Gold (CTA, highlights) */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+}
+
+/* Global defaults - @layer base mein, taaki Tailwind ki classes inhe override kar sakein */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f6f9f9;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Header ke neeche section/form dab na jaye (ScrollToHash ke 140px offset ke saath match) */
+  :target {
+    scroll-margin-top: 140px;
+  }
+
+  /* Keyboard focus ring (form fields ki apni ring hoti hai) */
+  :focus-visible:not(input):not(select):not(textarea) {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: 2px;
+  }
+
+  /* Images kabhi screen se bahar na jayein */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Numbered instructions list (sidebar) */
+.steps-list {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps-list > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.steps-list > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: var(--color-brand-100);
+  color: var(--color-brand-800);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee {
+  display: inline-block;
+  animation: marquee 30s linear infinite; /* number badhao = slow */
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-container:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* react-slick dots (HeroCarousel ke liye) */
+.slick-dots li button:before {
+  color: #ffffff !important;
+  opacity: 0.5;
+  font-size: 10px !important;
+}
+
+.slick-dots li.slick-active button:before {
+  color: var(--color-accent-400) !important;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
