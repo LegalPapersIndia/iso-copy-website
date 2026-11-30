@@ -1,7 +1,8 @@
 // src/components/Form/RegistrationForm.jsx
 
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { isoStandardOptions, getServiceBySlug } from "../../data/isoServices";
 import FormField from "./FormField";
 import GradientButton from "../common/GradientButton";
 import { FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
@@ -11,17 +12,6 @@ const SERVICE_CATEGORY = "isoCert";
 const LEAD_SOURCE = "isoindia-certification.org";
 
 const applicationTypes = ["New Certification", "Renewal"];
-
-const isoStandards = [
-  "ISO 9001 – Quality Management System",
-  "ISO 14001 – Environmental Management System",
-  "ISO 45001 – Occupational Health & Safety",
-  "ISO 22000 – Food Safety Management System",
-  "ISO 27001 – Information Security Management",
-  "ISO 13485 – Medical Devices Quality Management",
-  "ISO 50001 – Energy Management System",
-  "ISO 21001 – Educational Organisations Management",
-];
 
 const businessTypes = [
   "Manufacturer", "Trader", "Wholesaler", "Retailer", "Importer", "Exporter",
@@ -64,8 +54,30 @@ const initialFormData = {
   pin: "",
 };
 
+// Draft + URL (?service=...&type=renewal) se form ki starting values banata hai
+const buildInitialData = (searchParams) => {
+  let data = { ...initialFormData };
+
+  try {
+    const draft = sessionStorage.getItem("isoFormDraft");
+    if (draft) data = { ...data, ...JSON.parse(draft) };
+  } catch (e) {
+    console.warn("Invalid draft data", e);
+  }
+
+  // Service card se aaye ho to ISO Standard apne aap select hoga
+  const service = getServiceBySlug(searchParams.get("service"));
+  if (service) data.iso_standard = service.standard;
+
+  // Navbar ke "Renewal" se aaye ho to Application Type = Renewal
+  if (searchParams.get("type") === "renewal") data.application_type = "Renewal";
+
+  return data;
+};
+
 export default function RegistrationForm() {
-  const [formData, setFormData] = useState(initialFormData);
+  const [searchParams] = useSearchParams();
+  const [formData, setFormData] = useState(() => buildInitialData(searchParams));
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState({ type: "", message: "" });
@@ -92,18 +104,6 @@ export default function RegistrationForm() {
   useEffect(() => {
     sessionStorage.setItem("isoFormDraft", JSON.stringify(formData));
   }, [formData]);
-
-  // Load draft
-  useEffect(() => {
-    const draft = sessionStorage.getItem("isoFormDraft");
-    if (draft) {
-      try {
-        setFormData((prev) => ({ ...prev, ...JSON.parse(draft) }));
-      } catch (e) {
-        console.warn("Invalid draft data", e);
-      }
-    }
-  }, []);
 
   const resetForm = () => {
     setFormData(initialFormData);
@@ -304,7 +304,7 @@ export default function RegistrationForm() {
             label="2. ISO Standard (आईएसओ मानक)"
             name="iso_standard"
             type="select"
-            options={isoStandards}
+            options={isoStandardOptions}
             value={formData.iso_standard}
             onChange={handleChange}
             required

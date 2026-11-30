@@ -24,7 +24,7 @@ export default function PaymentSummary() {
       setError("No submitted data found. Starting fresh...");
       setTimeout(() => {
         sessionStorage.removeItem("isoSubmittedData");
-        navigate("/");
+        navigate("/apply");
       }, 2500);
       return;
     }
@@ -40,13 +40,38 @@ export default function PaymentSummary() {
       console.error("Parse / validation error:", e);
       setError("Invalid or expired data found. Starting fresh...");
       sessionStorage.removeItem("isoSubmittedData");
-      setTimeout(() => navigate("/"), 2500);
+      setTimeout(() => navigate("/apply"), 2500);
     }
   }, [navigate]);
 
   const handleEdit = () => {
-    sessionStorage.setItem("isoEditFromPayment", "true");
-    navigate("/");
+    if (formData) {
+      const p = "ctl00$ContentPlaceHolder1$";
+
+      // Submit ke time draft delete ho jata hai, isliye submitted data se form wapas bharte hain
+      const draft = {
+        application_type: formData[`${p}ddlApplicationType`] || "",
+        iso_standard: formData.iso_standard || "",
+        applicant_name: formData[`${p}txtName`] || "",
+        entity_name: formData[`${p}txtEntityName`] || "",
+        pan_number: formData[`${p}txtPAN`] || "",
+        email: formData[`${p}txtEmail`] || "",
+        mobile: formData[`${p}txtPhone1`] || "",
+        nature_of_business: formData[`${p}ddlNatureBusiness`] || "",
+        designation: formData[`${p}ddlDesignition`] || "",
+        address1: formData[`${p}txtAddress1`] || "",
+        house_no: formData[`${p}txtHOUSE`] || "",
+        area_locality: formData[`${p}txtAreaLocality`] || "",
+        city: formData[`${p}txtCity`] || "",
+        district: formData[`${p}txtDistrict`] || "",
+        state: formData[`${p}ddlState`] || "",
+        pin: formData[`${p}txtPin`] || "",
+      };
+
+      sessionStorage.setItem("isoFormDraft", JSON.stringify(draft));
+    }
+
+    navigate("/apply");
   };
 
   const paymentOption = {
@@ -63,10 +88,14 @@ export default function PaymentSummary() {
     window.location.href = paymentOption.link;
   };
 
+  // Display ke liye: khali ho to "—"
   const getValue = (key) => {
     if (!formData) return "—";
     return formData[key] || "—";
   };
+
+  // Address jodne ke liye: khali ho to "" (taaki address me "—" na aaye)
+  const rawValue = (key) => (formData && formData[key]) || "";
 
   if (error) {
     return (
@@ -89,16 +118,15 @@ export default function PaymentSummary() {
   }
 
   // Build full address
+  const pin = rawValue("ctl00$ContentPlaceHolder1$txtPin");
   const fullAddress = [
-    getValue("ctl00$ContentPlaceHolder1$txtAddress1"),     // New: Address Line 1 (Mandatory)
-    getValue("ctl00$ContentPlaceHolder1$txtHOUSE"),        // Address Line 2
-    getValue("ctl00$ContentPlaceHolder1$txtAreaLocality"),
-    getValue("ctl00$ContentPlaceHolder1$txtCity"),
-    getValue("ctl00$ContentPlaceHolder1$txtDistrict"),
-    getValue("ctl00$ContentPlaceHolder1$ddlState"),
-    getValue("ctl00$ContentPlaceHolder1$txtPin") 
-      ? `Pin: ${getValue("ctl00$ContentPlaceHolder1$txtPin")}` 
-      : "",
+    rawValue("ctl00$ContentPlaceHolder1$txtAddress1"),     // Address Line 1 (Mandatory)
+    rawValue("ctl00$ContentPlaceHolder1$txtHOUSE"),        // Address Line 2
+    rawValue("ctl00$ContentPlaceHolder1$txtAreaLocality"),
+    rawValue("ctl00$ContentPlaceHolder1$txtCity"),
+    rawValue("ctl00$ContentPlaceHolder1$txtDistrict"),
+    rawValue("ctl00$ContentPlaceHolder1$ddlState"),
+    pin ? `Pin: ${pin}` : "",
   ].filter(Boolean).join(", ");
 
   return (

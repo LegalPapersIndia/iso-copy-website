@@ -59,7 +59,7 @@ export default function InstructionsSidebar() {
           </li>
         </ol>
 
-        <div className="mt-8 flex gap-3 rounded-lg border border-accent-100 bg-accent-50 p-4 text-xs sm:text-sm text-accent-700">
+        {/* <div className="mt-8 flex gap-3 rounded-lg border border-accent-100 bg-accent-50 p-4 text-xs sm:text-sm text-accent-700">
           <FaInfoCircle className="mt-0.5 shrink-0 text-accent-600" />
           <div>
             <p>
@@ -71,7 +71,7 @@ export default function InstructionsSidebar() {
               and other official documents to avoid delay in your ISO certification process.
             </p>
           </div>
-        </div>
+        </div> */}
       </div>
     </aside>
   );

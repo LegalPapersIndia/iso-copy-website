@@ -3,8 +3,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FaArrowUp, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 
-import Logo from "../../Assest/Bottom.png";   
-import azadi from "../../Assest/azadi.png";
+import Logo from "../../Assest/Logo.png";   
+import azadi from "../../Assest/india.png";
 
 export default function MainFooter() {
   const navigate = useNavigate();
@@ -39,8 +39,8 @@ export default function MainFooter() {
 
             <ul className="space-y-2.5 text-sm">
               {[
-                { name: "Apply for ISO Certification", hash: "registration-form" },
-                { name: "ISO Certificate Renewal", hash: "registration-form" },
+                { name: "Apply for ISO Certification", path: "/apply" },
+                { name: "ISO Certificate Renewal", path: "/apply?type=renewal" },
                 { name: "Procedure", hash: "procedure" },
                 { name: "Training & Webinars", hash: "training" },
                 { name: "Documents Required", hash: "documents" },
@@ -50,6 +50,12 @@ export default function MainFooter() {
                 <li key={item.name}>
                   <button
                     onClick={() => {
+                      // Direct page link (apply / renewal)
+                      if (item.path) {
+                        navigate(item.path);
+                        return;
+                      }
+                      // Home page ke section par scroll
                       navigate("/");
                       setTimeout(() => {
                         navigate(`/#${item.hash}`, { replace: true });
@@ -113,7 +119,7 @@ export default function MainFooter() {
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
               {/* Azadi logo mein text white hai, isliye dark card */}
-              <div className="rounded-xl bg-brand-800 ring-1 ring-white/15 p-3 shadow-sm">
+              <div className="rounded-xl bg-white p-3 shadow-sm">
                 <img
                   src={azadi}
                   alt="Azadi Ka Amrit Mahotsav"
