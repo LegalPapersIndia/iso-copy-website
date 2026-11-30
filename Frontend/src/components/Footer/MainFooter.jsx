@@ -24,7 +24,7 @@ export default function MainFooter() {
               <span className="font-semibold text-white">
                 PRIVATE CONSULTANCY
               </span>{" "}
-              portal Owned by <b className="text-white">EASQUES</b>. We provide professional assistance for{" "}
+              portal Owned by <b className="text-white">EASRISE LEGALPAPERS MANAGEMENT PRIVATE LIMITED</b>. We provide professional assistance for{" "}
               <b className="text-white"> ISO Certification</b>, application filing,
               document preparation, audit support and compliance guidance.
             </p>
@@ -154,7 +154,7 @@ export default function MainFooter() {
           <p className="text-xs text-slate-500">
             Copyright © 2026 ISO Certification Portal | All Rights Reserved | 
             Website Design, Developed &amp; Google Promotion by{" "}
-            <span className="text-slate-300 font-medium">EASQUES</span>.
+            <span className="text-slate-300 font-medium">EASRISE LEGALPAPERS MANAGEMENT PRIVATE LIMITED</span>.
           </p>
         </div>
       </div>
