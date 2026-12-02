@@ -9,78 +9,53 @@ const trustPoints = [
   "PAN India Service",
 ];
 
-function ServiceCard({ service }) {
+function ServiceCard({ service, isOther = false }) {
   const Icon = service.icon;
 
   return (
     <Link
       to={`/apply?service=${service.slug}`}
       aria-label={`Apply for ${service.code} – ${service.title}`}
-      className="group relative flex h-full flex-col rounded-xl bg-white p-4 sm:p-6 shadow-lg shadow-brand-950/20 ring-1 ring-white/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+      className={`group relative flex h-full flex-col rounded-xl p-3.5 sm:p-4 shadow-lg shadow-brand-950/20 ring-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400
+        ${isOther ? "bg-accent-50 ring-accent-200" : "bg-white ring-white/60"}`}
     >
       {/* Hot badge */}
       {service.hot && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-accent-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-950 shadow-sm">
-          <FaFire size={10} />
+        <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-accent-500 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-brand-950 shadow-sm">
+          <FaFire size={8} />
           Hot
         </span>
       )}
 
       {/* Icon */}
-      <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-900 group-hover:text-accent-400">
-        <Icon size={24} />
+      <div
+        className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg ring-1 transition-colors duration-300
+          ${
+            isOther
+              ? "bg-accent-100 text-accent-700 ring-accent-200 group-hover:bg-accent-500 group-hover:text-brand-950"
+              : "bg-brand-50 text-brand-700 ring-brand-100 group-hover:bg-brand-900 group-hover:text-accent-400"
+          }`}
+      >
+        <Icon size={20} />
       </div>
 
       {/* Text */}
-      <h3 className="mt-4 text-lg sm:text-xl font-extrabold tracking-tight text-brand-900">
+      <h3 className="mt-3 text-base sm:text-lg font-extrabold leading-tight tracking-tight text-brand-900">
         {service.code}
       </h3>
-      <p className="mt-0.5 text-sm font-semibold text-slate-700">
+      <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-700">
         {service.title}
       </p>
-      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-500">
+      <p className="mt-1.5 line-clamp-2 text-[11px] sm:text-xs leading-snug text-slate-500">
         {service.desc}
       </p>
 
       {/* CTA */}
-      <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-accent-700 transition-colors group-hover:text-brand-900">
-        Apply Now
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs sm:text-sm font-bold text-accent-700 transition-colors group-hover:text-brand-900">
+        {isOther ? "Choose in form" : "Apply Now"}
         <FaArrowRight
-          size={12}
+          size={11}
           className="transition-transform duration-300 group-hover:translate-x-1.5"
-        />
-      </span>
-    </Link>
-  );
-}
-
-// Last row ka beech wala "Other" card (wide, horizontal)
-function OtherCard({ service }) {
-  const Icon = service.icon;
-
-  return (
-    <Link
-      to={`/apply?service=${service.slug}`}
-      aria-label="Apply for another ISO standard"
-      className="group flex w-full max-w-xl items-center gap-4 sm:gap-5 rounded-xl bg-accent-50 p-4 sm:p-6 shadow-lg shadow-brand-950/20 ring-1 ring-accent-200 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
-    >
-      <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl bg-accent-100 text-accent-700 ring-1 ring-accent-200 transition-colors duration-300 group-hover:bg-accent-500 group-hover:text-brand-950">
-        <Icon size={24} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-brand-900">
-          {service.code}
-        </h3>
-        <p className="mt-0.5 text-xs sm:text-sm font-medium leading-relaxed text-slate-600">
-          {service.desc}
-        </p>
-      </div>
-
-      <span className="hidden sm:flex shrink-0 h-10 w-10 items-center justify-center rounded-full bg-brand-900 text-accent-400 transition-colors group-hover:bg-accent-500 group-hover:text-brand-950">
-        <FaArrowRight
-          size={14}
-          className="transition-transform duration-300 group-hover:translate-x-0.5"
         />
       </span>
     </Link>
@@ -122,11 +97,11 @@ export default function ServicesHero() {
 
             <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white">
               Get ISO Certified Online —{" "}
-              <span className="text-accent-400">Select Your Service</span>
+              <span className="text-accent-400">Select Your Standard</span>
             </h2>
 
             <p className="mt-4 text-sm sm:text-base md:text-lg font-medium text-slate-200">
-              Pick the ISO standard you need and continue to a short
+              Pick the certification you need and continue to a short
               application form. Our experts handle documentation, audit
               support and certificate issuance.
             </p>
@@ -141,16 +116,18 @@ export default function ServicesHero() {
             </ul>
           </div>
 
-          {/* 8 service cards: mobile 2 col (4 rows), tablet/desktop 4 col (2 rows) */}
-          <div className="mt-8 md:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+          {/* 15 cards: desktop 5x3, tablet 3x5, mobile 2 col */}
+          <div className="mt-8 md:mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {isoServices.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
 
           {/* Other card - last row, beech me */}
-          <div className="mt-3 sm:mt-5 lg:mt-6 flex justify-center">
-            <OtherCard service={otherService} />
+          <div className="mt-3 sm:mt-4 flex justify-center">
+            <div className="w-full sm:w-1/2 md:w-1/3 lg:w-1/5">
+              <ServiceCard service={otherService} isOther />
+            </div>
           </div>
 
           {/* Compliance note */}

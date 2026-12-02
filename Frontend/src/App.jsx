@@ -1,12 +1,12 @@
+
+
 // // src/App.jsx
-// import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+// import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 // import { useState, useEffect } from 'react';
 // import { FaArrowUp } from 'react-icons/fa';
 
 // import TopBar from './components/Header/HeaderTop';
 // import Navbar from './components/Header/Navbar';
-// import ISORegistrationForm from './components/Form/RegistrationForm';
-// import InstructionsSidebar from './components/Form/InstructionsSidebar';
 // import ProcedureSection from './components/Sections/ProcedureSection';
 // import BenefitsSection from './components/Sections/BenefitsSection';
 // import FaqSection from './components/Sections/FaqSection';
@@ -14,6 +14,8 @@
 // import PaymentSummary from './components/Payment/PaymentSummary';
 // import DisclaimerPage from './components/Pages/DisclaimerPage';
 // import HeroCarousel from './components/Sections/HeroCarousel';
+// import ServicesHero from './components/Sections/ServicesHero';
+// import ApplyPage from './components/Pages/ApplyPage';
 // import ContactPage from './components/Pages/ContactPage';
 // import TermsAndConditionsPage from './components/Pages/TermsAndConditionsPage';
 // import RefundPolicyPage from './components/Pages/RefundPolicyPage';
@@ -67,19 +69,36 @@
 
 // function AppContent() {
 //   const location = useLocation();
+//   const navigate = useNavigate();
 //   const isHome = location.pathname === '/';
+//   const isApply = location.pathname === '/apply';
+
+//   // Smooth scroll to section. Agar home par nahi ho to pehle home par le jao.
+//   const handleScroll = (e, target) => {
+//     if (!target.startsWith('#')) return;
+//     e.preventDefault();
+
+//     const element = document.querySelector(target);
+//     if (element) {
+//       const headerOffset = 140;
+//       const y = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+//       window.scrollTo({ top: y, behavior: 'smooth' });
+//     } else if (!isHome) {
+//       navigate(`/${target}`);
+//     }
+//   };
 
 //   return (
 //     <div className="min-h-screen flex flex-col bg-slate-50">
 
-//       <TopBar />
+//       <TopBar handleScroll={handleScroll} />
 
 //       {/* Navbar - Only on Home */}
 //       {isHome && (
 //         <Navbar
 //           navItems={[
-//             { label: "ISO CERTIFICATION", to: "#registration-form" },
-//             { label: "RENEWAL", to: "#registration-form" },
+//             { label: "ISO CERTIFICATION", to: "#services" },
+//             { label: "RENEWAL", to: "/apply?type=renewal" },
 //             { label: "ABOUT US", to: "/about" },
 //             { label: "PROCEDURE", to: "#procedure" },
 //             { label: "TRAINING & Webinar", to: "#training" },
@@ -87,31 +106,16 @@
 //             { label: "BENEFITS", to: "#benefits" },
 //             { label: "FAQ'S", to: "#faq" },
 //           ]}
-//           handleScroll={(e, target) => {
-//             if (target.startsWith('#')) {
-//               e.preventDefault();
-//               const element = document.querySelector(target);
-//               if (element) {
-//                 const headerOffset = 140;
-//                 const y = element.getBoundingClientRect().top + window.scrollY - headerOffset;
-//                 window.scrollTo({ top: y, behavior: 'smooth' });
-//               }
-//             }
-//           }}
+//           handleScroll={handleScroll}
 //         />
 //       )}
 
 //       {/* Private Consultancy Marquee - Only on Home */}
 //       {isHome && <GlobalMarquee />}
 
-//       {/* HeroCarousel */}
-//       {isHome && (
-//         <div>
-//           <HeroCarousel />
-//         </div>
-//       )}
-
-//       {!isHome && <HeroCarousel />}
+//       {/* Home: Services cards | Apply: koi hero nahi | Baaki pages: purana carousel */}
+//       {isHome && <ServicesHero />}
+//       {!isHome && !isApply && <HeroCarousel />}
 
 //       <ScrollToTop />
 //       <ScrollToHash />
@@ -119,23 +123,12 @@
 //       <main className="grow">
 //         <Routes>
 
-//           {/* Home Page */}
+//           {/* Home Page - ab form nahi, sirf sections */}
 //           <Route
 //             path="/"
 //             element={
-//               <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 pb-10 md:pt-10 md:pb-14">
-//                 <div className="mx-auto max-w-screen-2xl">
-//                   <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-//                     <div className="lg:col-span-2">
-//                       <ISORegistrationForm />
-//                     </div>
-//                     <div className="lg:col-span-1">
-//                       <InstructionsSidebar />
-//                     </div>
-//                   </div>
-//                 </div>
-
-//                 <div className="mx-auto max-w-screen-2xl mt-14 md:mt-20 space-y-16 md:space-y-24">
+//               <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-12 pb-10 md:pt-16 md:pb-14">
+//                 <div className="mx-auto max-w-screen-2xl space-y-16 md:space-y-24">
 //                   <ProcedureSection />
 //                   <DocumentsRequiredSection id="documents" />
 //                   <ISOTrainingWebinarSection />
@@ -145,6 +138,9 @@
 //               </div>
 //             }
 //           />
+
+//           {/* Application form page (naya) */}
+//           <Route path="/apply" element={<ApplyPage />} />
 
 //           {/* Other Routes */}
 //           <Route path="/payment-summary" element={<PaymentSummary />} />
@@ -197,8 +193,6 @@
 // export default App;
 
 
-
-
 // src/App.jsx
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -215,6 +209,7 @@ import DisclaimerPage from './components/Pages/DisclaimerPage';
 import HeroCarousel from './components/Sections/HeroCarousel';
 import ServicesHero from './components/Sections/ServicesHero';
 import ApplyPage from './components/Pages/ApplyPage';
+import StandardPage from './components/Pages/StandardPage';
 import ContactPage from './components/Pages/ContactPage';
 import TermsAndConditionsPage from './components/Pages/TermsAndConditionsPage';
 import RefundPolicyPage from './components/Pages/RefundPolicyPage';
@@ -271,6 +266,10 @@ function AppContent() {
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
   const isApply = location.pathname === '/apply';
+  const isStandard = location.pathname.startsWith('/standards/');
+
+  // Navbar home par aur standard pages par dikhta hai
+  const showNavbar = isHome || isStandard;
 
   // Smooth scroll to section. Agar home par nahi ho to pehle home par le jao.
   const handleScroll = (e, target) => {
@@ -292,8 +291,8 @@ function AppContent() {
 
       <TopBar handleScroll={handleScroll} />
 
-      {/* Navbar - Only on Home */}
-      {isHome && (
+      {/* Navbar - Home aur Standard pages par */}
+      {showNavbar && (
         <Navbar
           navItems={[
             { label: "ISO CERTIFICATION", to: "#services" },
@@ -312,9 +311,9 @@ function AppContent() {
       {/* Private Consultancy Marquee - Only on Home */}
       {isHome && <GlobalMarquee />}
 
-      {/* Home: Services cards | Apply: koi hero nahi | Baaki pages: purana carousel */}
+      {/* Home: Services cards | Apply aur Standard pages: koi hero nahi | Baaki pages: purana carousel */}
       {isHome && <ServicesHero />}
-      {!isHome && !isApply && <HeroCarousel />}
+      {!isHome && !isApply && !isStandard && <HeroCarousel />}
 
       <ScrollToTop />
       <ScrollToHash />
@@ -322,7 +321,7 @@ function AppContent() {
       <main className="grow">
         <Routes>
 
-          {/* Home Page - ab form nahi, sirf sections */}
+          {/* Home Page - sirf sections, form nahi */}
           <Route
             path="/"
             element={
@@ -338,8 +337,11 @@ function AppContent() {
             }
           />
 
-          {/* Application form page (naya) */}
+          {/* Application form page */}
           <Route path="/apply" element={<ApplyPage />} />
+
+          {/* Har standard ka detail page, jaise /standards/iso-9001 */}
+          <Route path="/standards/:slug" element={<StandardPage />} />
 
           {/* Other Routes */}
           <Route path="/payment-summary" element={<PaymentSummary />} />
